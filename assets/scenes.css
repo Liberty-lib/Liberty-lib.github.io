@@ -1,0 +1,33 @@
+/* The disconnected cable and the digits share the same ink and offset. */
+.page-404 main{
+  display:grid;place-items:center;min-height:calc(100svh - 176px);
+  padding-block:clamp(24px,5vh,64px) 12px
+}
+.error-window .bar{font:bold 16px var(--mono);letter-spacing:.04em}
+.error-window{
+  width:min(100%,576px);
+  --pixel-ink:#483164;--digit-light:#fff4fe;--digit-base:#ffa6d9;
+  --digit-dark:#f874b8;--offset:#45def6;--flash:#ce4297
+}
+[data-theme=night] .error-window{
+  --pixel-ink:#30142b;--digit-light:#ffe8dd;--digit-base:#ff8baa;
+  --digit-dark:#de365c;--offset:#bb98ff;--flash:#ff5987
+}
+.error-window .bar>a{
+  border:2px solid var(--pixel-ink);box-shadow:1px 1px var(--pixel-ink);
+  background:var(--pink);border-radius:3px
+}
+.error-window .bar>a:hover{background:var(--paper);color:var(--ink)}
+.error-screen{
+  background:
+    repeating-linear-gradient(var(--scanline) 0 1px,transparent 1px 4px),
+    radial-gradient(var(--grid) 1px,transparent 1.5px) 0 0/10px 10px,
+    var(--scene-sky);
+  border-bottom:2px solid var(--line)
+}
+.error-screen svg{display:block;width:100%}
+.error-copy{text-align:center;padding:clamp(19px,4vw,28px) 12px 30px}
+.error-copy h1{font-size:clamp(20px,5vw,26px);letter-spacing:.05em}
+.error-copy p{color:var(--muted);font-size:clamp(14px,3.8vw,16px);margin-top:8px;line-height:1.85;text-wrap:balance}
+.error-copy .actions{justify-content:center;margin-top:22px;gap:16px;flex-wrap:wrap}
+#go-back .ico{transform:rotate(180deg)}

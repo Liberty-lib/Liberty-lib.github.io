@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<title>页面走丢了 · Liberty&#39;s Blog</title>
+<meta name="description" content="Liberty 的个人技术博客，记录逆向工程、技术研究和学习笔记。">
+<link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
+<script src="/assets/ui.js"></script><script defer src="/assets/player.js"></script>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/scenes.css"><link rel="stylesheet" href="/assets/player.css">
+</head>
+<body data-liberty class="page-404">
+<header><div class="wrap toolbar">
+<div class="brand"><img src="/assets/mark.svg" class="mark" alt="" width="48" height="48"><a href="/">Liberty</a></div>
+<nav id="main-nav" aria-label="站点导航">
+<a href="/" ><svg class="ico ico-home" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M2 11h3V8h3V5h3V3h2v2h3v3h3v3h3 M5 10v11h5v-6h4v6h5V10"/></svg>首页</a><a href="/categories/" ><svg class="ico ico-folder" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M2 6V4h7l2 3h11v13H2ZM2 10h20"/></svg>分类</a><a href="/about/" ><svg class="ico ico-person" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M8 4h8v8H8z M4 21v-4h3v-2h10v2h3v4Z"/></svg>关于</a>
+</nav>
+<div class="tools">
+<button id="music" title="音乐播放器" aria-label="音乐播放器" aria-expanded="false" aria-controls="player"><svg class="tape" aria-hidden="true" viewBox="0 0 24 20" shape-rendering="crispEdges"><path fill="var(--pink)" stroke="currentColor" stroke-width="2" d="M1 2h22v16H1z"/><path fill="#fff1fa" d="M3 4h18v8H3Z"/><path fill="#503660" d="M4 6h5v5H4Zm11 0h5v5h-5ZM9 8h6v2H9Z"/><path fill="#83eaff" d="M5 7h3v3H5zm11 0h3v3h-3z"/><path fill="var(--blue)" stroke="currentColor" d="M5 18l2-4h10l2 4Z"/></svg></button>
+<button id="search" title="搜索文章 (Ctrl K)" aria-label="搜索文章"><svg class="ico ico-search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 6h2V4h8v2h2v8h-2v2H6v-2H4ZM15 15l6 6"/></svg></button>
+<button type="button" id="theme-toggle" aria-label="切换到夜间模式" title="切换到夜间模式"><span class="day-only"><svg class="ico ico-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M14 3H9v2H6v2H4v3H3v5h2v3h3v2h3v1h5v-2h3v-3h2v-3h-2v1h-5v-2h-3V6h2V4h1z"/></svg></span><span class="night-only"><svg class="ico ico-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M9 8h6v1h1v6h-1v1H9v-1H8V9h1zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></span></button>
+<button id="menu" aria-label="菜单" aria-controls="main-nav" aria-expanded="false"><svg class="ico ico-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<main class="wrap">
+
+<section class="window error-window">
+  <div class="bar">
+    <img src="/assets/broken.svg" class="day-only" alt="" width="24" height="24">
+    <img src="/assets/broken-night.svg" class="night-only" alt="" width="24" height="24">
+    <b>SYSTEM ERROR</b><i></i>
+    <a aria-label="关闭窗口并返回首页" href="/"><svg class="ico ico-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></a>
+  </div>
+  <div class="error-screen" aria-hidden="true">
+    <svg viewBox="0 0 216 74" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="error-ink" x2="0" y2="1">
+          <stop stop-color="var(--digit-light)" offset="0"/>
+          <stop stop-color="var(--digit-light)" offset=".43"/>
+          <stop stop-color="var(--digit-base)" offset=".43"/>
+          <stop stop-color="var(--digit-base)" offset=".89"/>
+          <stop stop-color="var(--digit-dark)" offset=".89"/>
+        </linearGradient>
+        <path id="error-four" d="M0 0h10v20h10V6h10v14h4v9h-4v11H20V29H0Z"/>
+        <g id="error-number">
+          <use href="#error-four" x="49" y="16"/>
+          <path fill-rule="evenodd" d="M94 16h28v5h5v30h-5v5H94v-5h-5V21h5Zm5 9v22h18V25Z"/>
+          <use href="#error-four" x="133" y="16"/>
+        </g>
+        <g id="error-plug" stroke="var(--pixel-ink)" stroke-width="1.5">
+          <path fill="var(--digit-light)" d="M-1 41h9v-7h10v5h-6v7H-1"/>
+          <path fill="#fff8ed" d="M30 31h9v3h-9zM30 39h9v3h-9z"/>
+          <path fill="var(--digit-base)" d="M16 32h4v-4h12v17H20v-4h-4z"/>
+          <path fill="var(--digit-light)" d="M26 28h6v17h-6z"/>
+          <path stroke="#fff" d="M21 31h4"/>
+          <path fill="none" stroke="var(--flash)" stroke-width="2" d="M36 27v-4m4 6 3-3m-7 20v4m4-6 3 3"/>
+        </g>
+        <path id="error-star" d="M-1-5h2v3h1v1h3v2H2v1H1v3h-2V2h-1V1h-3v-2h3v-1h1Z"/>
+      </defs>
+      <use href="#error-plug"/>
+      <use href="#error-plug" transform="translate(216 0) scale(-1 1)"/>
+      <g fill="var(--flash)">
+        <use href="#error-star" x="27" y="13"/>
+        <use href="#error-star" x="172" y="61"/>
+        <use href="#error-star" x="189" y="10" transform="translate(47 3) scale(.75)"/>
+        <path d="M14 57h3v3h-3zM80 7h3v3h-3zM143 64h3v3h-3zM204 22h3v3h-3z"/>
+      </g>
+      <use href="#error-number" transform="translate(2 3)" fill="var(--offset)" stroke="var(--offset)" stroke-width="4"/>
+      <use href="#error-number" fill="url(#error-ink)" stroke="var(--pixel-ink)" stroke-width="2"/>
+      <path stroke="white" opacity=".85" stroke-width="1.5" d="M51 19h5m15 6h5m20-6h21m18 0h5m15 6h5"/>
+      <g stroke="var(--pixel-ink)" stroke-width="1.5">
+        <path d="m101 31 4 4m0-4-4 4m10-4 4 4m0-4-4 4"/>
+        <path d="M105 42v-2h6v2" fill="none"/>
+      </g>
+      <path fill="var(--offset)" d="M46 32h13v2H46zM116 49h17v2h-17zM157 26h14v2h-14z"/>
+      <path fill="var(--flash)" d="M68 45h12v1H68zm25-23h12v1H93zm37 16h7v1h-7z"/>
+    </svg>
+  </div>
+  <div class="error-copy">
+    <h1 aria-label="404 连接已经断开">† 连接已经断开 †</h1>
+    <p><span class="day-only">诶？迷路了吗？这个页面已经消失了……</span><span class="night-only">这里已经什么都没有了。</span><br>但我还在这里哦。</p>
+    <div class="actions">
+      <a class="key pink" href="/"><svg class="ico ico-home" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M2 11h3V8h3V5h3V3h2v2h3v3h3v3h3 M5 10v11h5v-6h4v6h5V10"/></svg>返回首页</a>
+      <button type="button" id="go-back" class="key"><svg class="ico ico-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>返回上页</button>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="wrap"><span>© 2026 Liberty</span><img class="heart day-only" src="/assets/heart.svg" alt=""><img class="heart night-only" src="/assets/heart-night.svg" alt=""><a href="#">回到顶部 ↑</a></footer>
+<aside class="window player" id="player" aria-labelledby="player-title" hidden>
+  <div class="bar"><svg class="tape" aria-hidden="true" viewBox="0 0 24 20" shape-rendering="crispEdges"><path fill="var(--pink)" stroke="currentColor" stroke-width="2" d="M1 2h22v16H1z"/><path fill="#fff1fa" d="M3 4h18v8H3Z"/><path fill="#503660" d="M4 6h5v5H4Zm11 0h5v5h-5ZM9 8h6v2H9Z"/><path fill="#83eaff" d="M5 7h3v3H5zm11 0h3v3h-3z"/><path fill="var(--blue)" stroke="currentColor" d="M5 18l2-4h10l2 4Z"/></svg><b id="player-title">Liberty's Playlist</b><i></i>
+    <button type="button" id="tuck" aria-label="收起播放器，继续播放" title="收起播放器"><svg class="ico ico-min" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 18h16"/></svg></button>
+    <button type="button" id="close-player" aria-label="关闭窗口，音乐继续播放" title="关闭窗口，音乐继续播放"><svg class="ico ico-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="deck">
+    <div class="tape-face">
+      <div class="tape-label"><span id="side">A</span><div><b id="track"></b><small>Aiobahn +81 feat. KOTOKO</small></div>
+        <img src="/assets/mark.svg" width="36" height="36" alt="">
+      </div>
+      <div class="reels" aria-hidden="true"><i></i><span></span><i></i></div>
+      <div class="tape-edge" aria-hidden="true"><i></i><b>NEEDY GIRL OVERDOSE</b><i></i></div>
+    </div>
+    <div class="timecode"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" value="0" step="0.1" disabled aria-label="播放进度"><span id="duration">–:––</span></div>
+    <div class="transport">
+      <button class="key" id="prev" aria-label="上一首"><svg class="ico ico-prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
+      <button class="key pink" id="play" aria-label="播放"><svg class="ico ico-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M6 3v18l14-9Z"/></svg><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 4h4v16H5zm10 0h4v16h-4z"/></svg></button>
+      <button class="key" id="next" aria-label="下一首"><svg class="ico ico-next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button>
+      <button id="mute" aria-label="取消静音"><svg class="ico ico-speaker" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><svg class="ico ico-mute" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9l5 6m0-6-5 6"/></svg></button>
+      <input id="volume" type="range" aria-label="音量" min="0" max="100" value="35">
+    </div>
+    <div id="playlist" aria-label="游戏主题曲">
+      <button data-song="2029212574" data-mv="BV1jk4y187UA"><span>01</span>INTERNET YAMERO</button>
+    </div>
+    <div class="sources">
+      <a id="official" target="_blank" rel="noreferrer">B 站 MV <svg class="ico ico-out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </div>
+    <p id="now" role="status"></p>
+  </div>
+</aside>
+
+<div class="channel-noise" aria-hidden="true"></div>
+<div id="bubble" role="status" hidden><img class="heart day-only" src="/assets/heart.svg" alt=""><img class="heart night-only" src="/assets/heart-night.svg" alt=""><span></span></div>
+<dialog id="find" class="window"><div class="bar"><svg class="ico ico-search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 6h2V4h8v2h2v8h-2v2H6v-2H4ZM15 15l6 6"/></svg>搜索文章<i></i><button data-close aria-label="关闭搜索"><svg class="ico ico-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="inside"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、分类和正文…" autofocus><div id="results" aria-live="polite"></div></div></dialog>
+</body></html>
