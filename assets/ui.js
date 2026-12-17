@@ -180,13 +180,22 @@ function bindPage(){
     const scene=hero.querySelector('.scene')
     const button=hero.querySelector('.motion-switch')
     const storageKey='liberty-pause-scenery'
-    let paused=false, visible=true
+    let paused=false, visible=true, portrait, loading=false
     try{paused=localStorage.getItem(storageKey)==='1'}catch{}
     function syncScene(){
-      const off=paused || reduced.matches || !visible || document.hidden
+      const off=paused || reduced.matches || !visible || document.hidden || hero.hidden || hero.classList.contains('compact')
       hero.classList.toggle('flowing',!off)
+      if(!off && !loading){
+        loading=true
+        import('./portrait.js').then(({createPortrait})=>{
+          if(signal.aborted)return
+          portrait=createPortrait(scene,signal)
+          portrait(hero.classList.contains('flowing'))
+        }).catch(()=>{ /* The original images remain available without canvas. */ })
+      }
+      portrait?.(!off)
       button.hidden=reduced.matches
-      button.title=paused?'继续背景动画':'暂停背景动画'
+      button.title=paused?'继续人物和背景动画':'暂停人物和背景动画'
       button.setAttribute('aria-label',button.title)
       button.classList.toggle('paused',paused)
     }
@@ -206,10 +215,10 @@ function bindPage(){
     document.addEventListener('visibilitychange',syncScene,{signal})
     reduced.addEventListener('change',syncScene,{signal})
     syncScene()
-    $('#min').onclick=()=>hero.classList.toggle('compact')
-    $('#max').onclick=()=>{hero.classList.remove('compact');hero.classList.toggle('large')}
-    $('#dismiss').onclick=()=>hero.hidden=true
-    $('#reopen').onclick=()=>{hero.hidden=false;hero.classList.remove('compact')}
+    $('#min').onclick=()=>{hero.classList.toggle('compact');syncScene()}
+    $('#max').onclick=()=>{hero.classList.remove('compact');hero.classList.toggle('large');syncScene()}
+    $('#dismiss').onclick=()=>{hero.hidden=true;syncScene()}
+    $('#reopen').onclick=()=>{hero.hidden=false;hero.classList.remove('compact');syncScene()}
   }
   $$('.branch-name button').forEach(button=>button.onclick=()=>{
     const open=button.getAttribute('aria-expanded')==='true'
