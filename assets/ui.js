@@ -78,6 +78,7 @@ const countSwitch=sequence(5,1800,()=>say('你到底喜欢哪一个我？'))
 let switchTimer,settleTimer,targetNight=atNight()
 function setMode(night){
   root.dataset.theme=night?'night':'day'
+  $('.hero')?.dispatchEvent(new Event('lightchange'))
   toggle.title=night?'切换到日间模式':'切换到夜间模式'
   toggle.setAttribute('aria-label',toggle.title)
   setHeart()
@@ -176,6 +177,26 @@ function bindPage(){
   if($('#photo'))bindDialog($('#photo'))
   const hero=$('.hero')
   if(hero){
+    const {signal}=pageEvents
+    const settle=()=>hero.classList.remove('breeze','still')
+    function wind(){
+      settle()
+      if(reduced.matches || document.hidden || scrollY>0 || hero.hidden || hero.classList.contains('compact'))return
+      void hero.offsetWidth
+      hero.classList.add('breeze')
+    }
+    wind()
+    hero.addEventListener('lightchange',wind,{signal})
+    hero.addEventListener('animationend',e=>{
+      if(e.target.classList.contains('long-wave'))settle()
+    },{signal})
+    window.addEventListener('scroll',()=>{
+      if(scrollY>0 && hero.classList.contains('breeze'))hero.classList.add('still')
+    },{passive:true,signal})
+    document.addEventListener('visibilitychange',settle,{signal})
+    reduced.addEventListener('change',settle,{signal})
+    $('#min').addEventListener('click',settle,{signal})
+    $('#dismiss').addEventListener('click',settle,{signal})
     $('#min').onclick=()=>hero.classList.toggle('compact')
     $('#max').onclick=()=>{hero.classList.remove('compact');hero.classList.toggle('large')}
     $('#dismiss').onclick=()=>hero.hidden=true

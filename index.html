@@ -29,6 +29,52 @@
 <button id="max" aria-label="切换大图" title="切换大图"><svg class="ico ico-max" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4ZM4 8h16"/></svg></button>
 <button id="dismiss" aria-label="关闭欢迎窗口" title="关闭"><svg class="ico ico-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="scene">
+<div class="estuary" aria-hidden="true">
+  <div class="river-sky">
+    <div class="orb"></div>
+    <svg class="river-art" viewBox="0 0 1100 144" preserveAspectRatio="none" shape-rendering="crispEdges">
+      <defs>
+        <linearGradient id="current" x2="0" y2="1">
+          <stop stop-color="var(--tide)"/>
+          <stop offset=".42" stop-color="var(--water)"/>
+          <stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <linearGradient id="pathway">
+          <stop stop-color="var(--beam)" stop-opacity="0"/>
+          <stop offset=".5" stop-color="var(--beam)" stop-opacity=".5"/>
+          <stop offset="1" stop-color="var(--beam)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="var(--mist)">
+        <path class="drift-high" d="M439 36h26v-4h23v-5h34v4h15v2h32v3h-59v3h-71zM519 27h31v2h-31z"/>
+        <path class="drift-low" d="M587 38h42v-4h24v-4h21v4h20v4h43v4H620v-2h-33zM552 43h55v2h-55zM664 46h31v2h-31z"/>
+      </g>
+      <path fill="var(--far-bank)" d="M0 39h16v3h18v6h20v4h25v7h38v4h25v6h85v2h57v-4h62v-7h23v-3h12v-4h19v-4h28v4h20v4h15v3h26v4h35v5h74v-3h18v-5h24v-4h15v-4h30v-7h25v-6h14v-5h17v6h16v5h11v4h28v6h51v-3h30v-5h36v-4h55v-8h20v-4h20v-6h23v-8h19v9h29v8h21v4h33v4h155v45H0Z"/>
+      <path fill="var(--bank)" d="M0 53h21v4h17v3h23v6h38v2h41v3h60v1h133v-5h27v-3h16v-3h21v-4h9v4h12v2h15v4h24v3h28v3h33v2h93v-2h21v-2h28v-4h12v-5h16v-2h30v-6h16v-3h18v6h18v3h15v4h40v3h48v-2h51v-4h18v-3h25v-6h26v-3h12v-7h18v-4h11v-4h24v6h14v5h12v5h165v42H0Z"/>
+      <path fill="var(--shore)" d="M0 68h31v2h19v2h34v2h238v-2h44v-3h3v-5h4v5h8v2h11v-3h6v3h18v-4h4v4h21v3h28v2h25v2h136v-2h46v-3h14v-3h10v-5h4v5h13v-2h19v-2h22v5h81v-2h132v-3h35v-5h22v-3h120v27H0Z"/>
+      <path fill="var(--sun)" d="M28 73h6v2h-6zM46 74h3v2h-3zM380 73h5v2h-5zM399 71h3v2h-3zM406 74h8v2h-8zM432 74h4v2h-4zM680 75h3v2h-3zM696 71h5v2h-5zM706 73h4v2h-4zM1030 67h6v2h-6zM1042 67h3v2h-3z"/>
+      <path fill="url(#current)" d="M0 78h1100v66H0z"/>
+      <path fill="url(#pathway)" d="M403 78H757v66H403z"/>
+      <path fill="var(--shore)" opacity=".56" d="M0 78h493v2H375v2h68v2H328v3h42v2H80v4H0zM631 78h469v19h-50v-5h-78v-4H685v-2h61v-2h-81v-2h36v-2h-70z"/>
+      <g fill="var(--glint)">
+        <path opacity=".65" d="M15 100h40v2H15zM53 131h56v2H53zM3 134h19v2H3zM128 124h74v2h-74zM330 112h79v2h-79zM373 119h31v2h-31zM355 130h74v2h-74zM446 96h43v2h-43zM457 99h11v2h-11zM633 91h54v2h-54zM692 124h65v2h-65zM664 102h52v2h-52zM1004 107h44v2h-44zM1045 128h36v2h-36zM982 114h29v2h-29z"/>
+        <path class="small-wave" d="M20 108h15v2H20zM45 116h28v2H45zM75 140h64v2H75zM223 134h43v2h-43zM280 139h35v2h-35zM354 101h14v2h-14zM382 94h12v2h-12zM449 107h21v2h-21zM404 127h34v2h-34zM478 132h27v2h-27zM628 119h32v2h-32zM659 121h11v2h-11zM678 96h19v2h-19zM641 137h65v2h-65zM1023 111h35v2h-35zM1072 100h21v2h-21z"/>
+      </g>
+      <path class="long-wave" fill="var(--deep)" opacity=".6" d="M-45 122h96v3h-96zM32 137h30v3H32zM160 135h45v3h-45zM309 125h52v2h-52zM342 104h41v2h-41zM389 115h46v3h-46zM422 135h60v3h-60zM498 122h35v2h-35zM460 113h54v2h-54zM617 112h33v3h-33zM666 129h58v2h-58zM693 106h60v2h-60zM1002 121h42v3h-42zM1066 116h71v3h-71z"/>
+      <g fill="var(--sun)">
+        <path class="mirror-a" d="M561 79h40v2h-40zM569 83h36v2h-36zM550 87h28v2h-28zM584 87h11v2h-11zM556 93h48v2h-48zM574 99h35v2h-35zM530 102h35v2h-35zM566 110h41v2h-41zM536 116h27v2h-27zM582 123h29v2h-29zM548 132h35v2h-35zM523 141h33v2h-33z"/>
+        <path class="mirror-b" d="M541 84h15v2h-15zM580 90h36v2h-36zM551 97h21v2h-21zM588 104h39v2h-39zM551 106h32v2h-32zM605 113h14v2h-14zM562 119h28v2h-28zM526 126h12v2h-12zM585 135h41v2h-41zM603 142h24v2h-24z"/>
+      </g>
+      <path class="water-flare" fill="var(--sun)" d="M470 99h23v2h-23zM503 102h38v2h-38zM546 105h43v2h-43zM595 108h25v2h-25zM627 110h12v2h-12z"/>
+    </svg>
+  </div>
+  <svg class="wind-charm" viewBox="0 0 38 38" shape-rendering="crispEdges">
+    <path class="night-only" fill="#ffe9b9" d="M17 2h4v10h3v4h11v5H24v4h-3v11h-4V25h-3v-4H3v-5h11v-4h3z"/>
+    <path class="day-only" fill="#ff85c8" stroke="#6f5690" stroke-width="2" d="M3 10h4V6h9v4h5V6h9v4h4v12h-5v5h-5v5h-4v4h-4v-4h-4v-5H7v-5H3z"/>
+  </svg>
+  <div class="bank-light"></div>
+</div>
+
 <div class="heroText">
 <div class="signal">HELLO, WORLD! <span aria-hidden="true">♥ ♥ ♥</span></div>
 <h1><img class="day-only" src="/assets/wordmark.svg" alt="Liberty's Blog"><img class="night-only" src="/assets/wordmark-night.svg" alt="Liberty's Blog"></h1>
