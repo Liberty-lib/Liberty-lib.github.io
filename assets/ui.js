@@ -78,7 +78,6 @@ const countSwitch=sequence(5,1800,()=>say('你到底喜欢哪一个我？'))
 let switchTimer,settleTimer,targetNight=atNight()
 function setMode(night){
   root.dataset.theme=night?'night':'day'
-  $('.hero')?.dispatchEvent(new Event('lightchange'))
   toggle.title=night?'切换到日间模式':'切换到夜间模式'
   toggle.setAttribute('aria-label',toggle.title)
   setHeart()
@@ -178,25 +177,35 @@ function bindPage(){
   const hero=$('.hero')
   if(hero){
     const {signal}=pageEvents
-    const settle=()=>hero.classList.remove('breeze','still')
-    function wind(){
-      settle()
-      if(reduced.matches || document.hidden || scrollY>0 || hero.hidden || hero.classList.contains('compact'))return
-      void hero.offsetWidth
-      hero.classList.add('breeze')
+    const scene=hero.querySelector('.scene')
+    const button=hero.querySelector('.motion-switch')
+    const storageKey='liberty-pause-scenery'
+    let paused=false, visible=true
+    try{paused=localStorage.getItem(storageKey)==='1'}catch{}
+    function syncScene(){
+      const off=paused || reduced.matches || !visible || document.hidden
+      hero.classList.toggle('flowing',!off)
+      button.hidden=reduced.matches
+      button.title=paused?'继续背景动画':'暂停背景动画'
+      button.setAttribute('aria-label',button.title)
+      button.classList.toggle('paused',paused)
     }
-    wind()
-    hero.addEventListener('lightchange',wind,{signal})
-    hero.addEventListener('animationend',e=>{
-      if(e.target.classList.contains('long-wave'))settle()
-    },{signal})
-    window.addEventListener('scroll',()=>{
-      if(scrollY>0 && hero.classList.contains('breeze'))hero.classList.add('still')
-    },{passive:true,signal})
-    document.addEventListener('visibilitychange',settle,{signal})
-    reduced.addEventListener('change',settle,{signal})
-    $('#min').addEventListener('click',settle,{signal})
-    $('#dismiss').addEventListener('click',settle,{signal})
+    button.onclick=()=>{
+      paused=!paused
+      try{localStorage.setItem(storageKey,paused?'1':'0')}catch{}
+      syncScene()
+    }
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        visible=entries[entries.length-1].isIntersecting
+        syncScene()
+      })
+      observer.observe(scene)
+      signal.addEventListener('abort',()=>observer.disconnect(),{once:true})
+    }
+    document.addEventListener('visibilitychange',syncScene,{signal})
+    reduced.addEventListener('change',syncScene,{signal})
+    syncScene()
     $('#min').onclick=()=>hero.classList.toggle('compact')
     $('#max').onclick=()=>{hero.classList.remove('compact');hero.classList.toggle('large')}
     $('#dismiss').onclick=()=>hero.hidden=true

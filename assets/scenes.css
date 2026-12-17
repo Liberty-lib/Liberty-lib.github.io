@@ -29,37 +29,69 @@
   .wind-charm{top:39%;left:88%}
   .bank-light{inset:30% 0 0 26%}
 }
+.hero .motion-switch[hidden],.motion-switch:not(.paused) .play-symbol,.motion-switch.paused .pause-symbol{display:none}
+.hero .motion-switch{margin-right:4px}
+@media(prefers-reduced-motion:reduce){.hero .motion-switch{display:none}}
+.river-lights{fill:var(--sun);opacity:.76}
+.river-lights path{transform-box:fill-box;transform-origin:center}
+.estuary .wind-charm{transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
-  .breeze .drift-high{animation:river-drift 3s ease-out}
-  .breeze .drift-low{animation:river-drift 2.85s ease-out;--drift:-27px}
-  .breeze .small-wave{animation:river-drift 2.9s ease-out;--drift:-18px}
-  .breeze .long-wave{animation:river-drift 3s ease-out;--drift:-32px}
-  .breeze .mirror-a{animation:ripple 2.75s steps(9)}
-  .breeze .mirror-b{animation:ripple 2.55s .28s steps(8) reverse}
-  .breeze .water-flare{animation:skim 1.95s .2s ease-in-out}
-  .breeze .bank-light{animation:river-light 2.25s .68s ease-in-out}
-  .breeze .wind-charm{animation:wind-heart 2.5s .16s ease-in-out}
-  [data-theme=night] .breeze .wind-charm{animation:evening-star 2.35s .32s ease-in-out}
-  .hero.breeze.still .estuary *{animation-play-state:paused}
+  .drift-high{animation:mist-flow 25s -6s ease-in-out infinite alternate}
+  .drift-low{animation:mist-flow 17s -11s ease-in-out infinite alternate;--reach:32px}
+  .small-wave{animation:current-slide 8.6s -3.4s linear infinite}
+  .long-wave{animation:current-slide 12.3s -9.7s linear infinite;--surge:48px;--crest:.66}
+  .mirror-a{animation:mirror-ripple 4.7s -1.9s ease-in-out infinite}
+  .mirror-b{animation:mirror-ripple 6.3s -4.2s ease-in-out infinite reverse}
+  .water-flare{animation:light-on-water 7.9s -3.1s ease-in-out infinite}
+  .river-lights path{animation:glitter 3.8s ease-in-out infinite}
+  .river-lights path:nth-child(2){animation-duration:5.2s;animation-delay:-2.2s}
+  .river-lights path:nth-child(3){animation-duration:4.7s;animation-delay:-3.8s}
+  .orb:before{animation:horizon-glow 6.6s -3s ease-in-out infinite alternate}
+  .bank-light{animation:river-light 10.9s -5.1s ease-in-out infinite alternate}
+  .wind-charm{animation:wind-heart 5.7s ease-in-out infinite}
+  [data-theme=night] .wind-charm{animation:evening-star 5.4s -1.8s ease-in-out infinite}
+  .hero:not(.flowing) .estuary *,.hero:not(.flowing) .orb:before{animation-play-state:paused}
 }
-@keyframes river-drift{from{transform:translateX(var(--drift,-13px))}}
-@keyframes ripple{
-  25%{transform:translate(-6px,1px);opacity:.36}
-  54%{transform:translate(6px,0);opacity:1}
-  78%{transform:translate(-3px,-1px);opacity:.61}
+@keyframes mist-flow{
+  from{transform:translateX(-12px)}
+  to{transform:translateX(var(--reach,21px))}
 }
-@keyframes skim{
-  from{transform:translate(-100px,8px)}
-  44%{opacity:.75}
-  to{transform:translate(104px,-6px)}
+@keyframes current-slide{
+  0%{transform:translateX(-12px);opacity:0}
+  20%,77%{opacity:var(--crest,.94)}
+  100%{transform:translateX(var(--surge,29px));opacity:0}
 }
+@keyframes mirror-ripple{
+  0%,100%{transform:translate(-3px,0);opacity:.83}
+  24%{transform:translate(4px,1px);opacity:.42}
+  56%{transform:translate(8px,-1px);opacity:1}
+  80%{transform:translate(1px,1px);opacity:.54}
+}
+@keyframes light-on-water{
+  0%,100%{opacity:0}
+  0%{transform:translate(-90px,7px)}
+  36%{opacity:.63}
+  62%{opacity:.39}
+  100%{transform:translate(87px,-5px)}
+}
+@keyframes glitter{
+  0%,60%,100%{opacity:0;transform:scale(.3)}
+  79%{opacity:1;transform:scale(1.1)}
+}
+@keyframes horizon-glow{from{opacity:.57;transform:scale(.86)}to{opacity:.9;transform:scale(1.05)}}
 @keyframes river-light{
-  from{transform:translate(-20%,22%)}
-  49%{opacity:.62}
-  to{transform:translate(12%,-15%)}
+  from{opacity:.1;transform:translate(-16%,13%)}
+  to{opacity:.44;transform:translate(8%,-8%)}
 }
-@keyframes wind-heart{42%{transform:translate(6px,-3px) rotate(8deg)}75%{transform:translate(2px,1px) rotate(-12deg)}}
-@keyframes evening-star{45%{opacity:1;transform:scale(1.28);filter:drop-shadow(0 0 5px #ffe5a7)}}
+@keyframes wind-heart{
+  0%,100%{transform:translate(0,1px) rotate(-9deg)}
+  43%{transform:translate(6px,-5px) rotate(6deg)}
+  76%{transform:translate(1px,-1px) rotate(-12deg)}
+}
+@keyframes evening-star{
+  0%,100%{opacity:.55;transform:scale(.88)}
+  47%{opacity:1;transform:scale(1.2);filter:drop-shadow(0 0 4px #ffe5a7)}
+}
 
 /* The disconnected cable and the digits share the same ink and offset. */
 .page-404 main{
