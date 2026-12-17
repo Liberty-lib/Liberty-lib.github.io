@@ -6,9 +6,9 @@
   position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-2
 }
 [data-theme=night] .estuary{
-  --sun:#fff0c0;--mist:#e69aba;--halo:#ff7998;--beam:#ff9f9c;--glint:#d49ac7;
+  --sun:#fff1cf;--mist:#cf99b6;--halo:#ef9bba;--beam:#fdb4cd;--glint:#c29dca;
   --far-bank:#854269;--bank:#512f55;--shore:#302440;
-  --tide:#b35b83;--water:#57406c;--deep:#2c294f
+  --tide:#94557d;--water:#503d69;--deep:#242342
 }
 .river-sky{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent 3%,color-mix(in srgb,var(--halo) 22%,transparent) 54%,transparent 55%)}
 .river-art{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -16,22 +16,41 @@
 .orb:before,.orb:after{content:"";position:absolute}
 .orb:before{inset:-180%;background:radial-gradient(closest-side,var(--halo),transparent);opacity:.82}
 .orb:after{inset:0;background:linear-gradient(var(--sun) 58%,var(--beam));clip-path:polygon(32% 0,68% 0,68% 6%,81% 6%,81% 13%,88% 13%,88% 20%,94% 20%,94% 32%,100% 32%,100% 68%,94% 68%,94% 80%,88% 80%,88% 88%,81% 88%,81% 94%,68% 94%,68% 100%,32% 100%,32% 94%,19% 94%,19% 88%,12% 88%,12% 80%,6% 80%,6% 68%,0 68%,0 32%,6% 32%,6% 20%,12% 20%,12% 13%,19% 13%,19% 6%,32% 6%)}
+.moon{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px #ffdaad70)}
+[data-theme=night] .orb{width:clamp(30px,4%,45px);bottom:70%}
+[data-theme=night] .orb:after{display:none}
+[data-theme=night] .orb:before{inset:-129%;background:radial-gradient(closest-side,#ffdca461,#f895c22e 53%,transparent)}
 .drift-high{opacity:.64}.drift-low{opacity:.82}
-.mirror-a{opacity:.9}.mirror-b{opacity:.52}
-.wind-charm{position:absolute;top:10%;left:60%;width:clamp(22px,3.45%,38px);transform:rotate(-9deg)}
-[data-theme=night] .wind-charm{width:clamp(16px,2.4%,27px);opacity:.7;transform:none}
+.reflection rect{transform-box:fill-box;transform-origin:center;opacity:.85}
+.reflection rect:nth-of-type(3n){fill:var(--beam)}
+.reflection rect:nth-of-type(5n){fill:var(--glint)}
+.sky-star{
+  position:absolute;left:var(--x);top:var(--y);aspect-ratio:1;translate:-50% -50%;opacity:.85;background:#fff0c4;
+  clip-path:polygon(44% 0,56% 0,56% 18%,64% 18%,64% 32%,75% 32%,75% 40%,100% 45%,100% 55%,75% 60%,75% 68%,64% 68%,64% 82%,56% 82%,56% 100%,44% 100%,44% 82%,36% 82%,36% 68%,25% 68%,25% 60%,0 55%,0 45%,25% 40%,25% 32%,36% 32%,36% 18%,44% 18%)
+}
+.sky-star:nth-child(3n){background:#ffc0d4}
+.sky-star:nth-child(5n){background:#efe3ff}
+.wind-charm{position:absolute;top:10%;left:60%;width:clamp(22px,3.45%,38px);fill:#ff85c8;stroke:#6f5690;stroke-width:2;rotate:-9deg}
+.wind-charm.companion{left:94%;top:50%;width:clamp(19px,2.9%,32px);rotate:11deg}
+[data-theme=night] .wind-charm{fill:#fc719a;stroke:#4f284b}
+.signal i{display:inline-block;font-style:normal}
 .bank-light,.water-flare{opacity:0}
 .bank-light{position:absolute;inset:9% 0 0 50%;background:radial-gradient(ellipse 43% 54% at 40% 65%,var(--beam),transparent)}
 [data-theme=night] .bank-light{--beam:#deabff}
 @media(max-width:620px){
   .scene:before{mask-image:linear-gradient(to right,#000,transparent 15% 85%,#000)}
-  .river-sky{left:clamp(94px,36%,151px);right:auto;transform:translateX(-52.73%);width:max(760px,180%);height:57%}
+  .river-sky{left:min(41%,215px);right:auto;transform:translateX(-52.73%);width:max(760px,180%);height:57%}
+  .sky-star.wide-star{display:none}
+  .constellation .sky-star{left:var(--mx);top:var(--my)}
   .wind-charm{top:39%;left:88%}
+  .wind-charm.companion{top:40%;left:6%}
   .bank-light{inset:30% 0 0 26%}
+  .large .heroText .actions{top:324px}
+  .large .river-sky{left:min(34%,190px)}
 }
-.hero .motion-switch[hidden],.motion-switch:not(.paused) .play-symbol,.motion-switch.paused .pause-symbol{display:none}
-.hero .motion-switch{margin-right:4px}
-@media(prefers-reduced-motion:reduce){.hero .motion-switch{display:none}}
+@media(max-width:375px){
+  [data-theme=night] .orb{width:25px}
+}
 .river-lights{fill:var(--sun);opacity:.76}
 .river-lights path{transform-box:fill-box;transform-origin:center}
 .estuary .wind-charm{transform-origin:center}
@@ -42,8 +61,8 @@
   .drift-low{animation:mist-flow 17s -11s ease-in-out infinite alternate;--reach:32px}
   .small-wave{animation:current-slide 8.6s -3.4s linear infinite}
   .long-wave{animation:current-slide 12.3s -9.7s linear infinite;--surge:48px;--crest:.66}
-  .mirror-a{animation:mirror-ripple 4.7s -1.9s ease-in-out infinite}
-  .mirror-b{animation:mirror-ripple 6.3s -4.2s ease-in-out infinite reverse}
+  .reflection rect{animation:mirror-ripple var(--period) var(--phase) ease-in-out infinite}
+  .reflection rect:nth-of-type(even){animation-direction:reverse}
   .water-flare{animation:light-on-water 7.9s -3.1s ease-in-out infinite}
   .river-lights path{animation:glitter 3.8s ease-in-out infinite}
   .river-lights path:nth-child(2){animation-duration:5.2s;animation-delay:-2.2s}
@@ -51,8 +70,12 @@
   .orb:before{animation:horizon-glow 6.6s -3s ease-in-out infinite alternate}
   .bank-light{animation:river-light 10.9s -5.1s ease-in-out infinite alternate}
   .wind-charm{animation:wind-heart 5.7s ease-in-out infinite}
-  [data-theme=night] .wind-charm{animation:evening-star 5.4s -1.8s ease-in-out infinite}
-  .hero:not(.flowing) .estuary *,.hero:not(.flowing) .orb:before{animation-play-state:paused}
+  .wind-charm.companion{animation-duration:6.3s;animation-delay:-2.2s}
+  .hero .bar .heart,.signal i{animation:heartbeat 3.8s ease-in-out infinite}
+  .signal i:nth-child(2){animation-delay:.2s}
+  .signal i:nth-child(3){animation-delay:.4s}
+  .sky-star{animation:evening-star var(--period) var(--phase) ease-in-out infinite}
+  .hero:not(.flowing) .estuary *,.hero:not(.flowing) .orb:before,.hero:not(.flowing) .signal i{animation-play-state:paused}
 }
 @keyframes portrait-breath{
   0%,100%{transform:scaleY(.993)}
@@ -68,10 +91,10 @@
   100%{transform:translateX(var(--surge,29px));opacity:0}
 }
 @keyframes mirror-ripple{
-  0%,100%{transform:translate(-3px,0);opacity:.83}
-  24%{transform:translate(4px,1px);opacity:.42}
-  56%{transform:translate(8px,-1px);opacity:1}
-  80%{transform:translate(1px,1px);opacity:.54}
+  0%,100%{transform:translateX(calc(-1 * var(--sway))) scaleX(.48);opacity:.32}
+  33%{transform:translate(0,1px) scaleX(1.08);opacity:1}
+  58%{transform:translateX(var(--sway)) scaleX(.67);opacity:.48}
+  78%{transform:translate(1px,-1px) scaleX(.88);opacity:.83}
 }
 @keyframes light-on-water{
   0%,100%{opacity:0}
@@ -90,13 +113,21 @@
   to{opacity:.44;transform:translate(8%,-8%)}
 }
 @keyframes wind-heart{
-  0%,100%{transform:translate(0,1px) rotate(-9deg)}
-  43%{transform:translate(6px,-5px) rotate(6deg)}
-  76%{transform:translate(1px,-1px) rotate(-12deg)}
+  0%,100%{transform:translate(0,1px) rotate(-3deg)}
+  43%{transform:translate(4px,-5px) rotate(7deg) scale(1.08)}
+  76%{transform:translate(1px,-1px) rotate(-6deg)}
+}
+@keyframes heartbeat{
+  0%,30%,100%{transform:scale(1)}
+  9%{transform:scale(1.18)}
+  16%{transform:scale(.98)}
+  22%{transform:scale(1.1)}
 }
 @keyframes evening-star{
-  0%,100%{opacity:.55;transform:scale(.88)}
-  47%{opacity:1;transform:scale(1.2);filter:drop-shadow(0 0 4px #ffe5a7)}
+  0%,100%{opacity:.26;transform:scale(.68)}
+  45%{opacity:1;transform:scale(1.17)}
+  67%{opacity:.5;transform:scale(.86)}
+  77%{opacity:.76;transform:scale(1)}
 }
 
 /* The disconnected cable and the digits share the same ink and offset. */

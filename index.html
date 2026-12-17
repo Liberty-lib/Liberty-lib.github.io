@@ -25,19 +25,65 @@
 
 <section class="window hero">
 <div class="bar"><img class="heart day-only" src="/assets/heart.svg" alt=""><img class="heart night-only" src="/assets/heart-night.svg" alt=""><b>Welcome.exe</b><i></i>
-<button class="motion-switch" type="button" aria-label="暂停人物和背景动画" title="暂停人物和背景动画" hidden>
-  <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
-    <path class="pause-symbol" d="M3 2h4v12H3zM9 2h4v12H9z"/>
-    <path class="play-symbol" d="M4 2v12h2v-1h2v-2h3V9h2V7h-2V5H8V3H6V2z"/>
-  </svg>
-</button>
 <button id="min" aria-label="折叠欢迎窗口" title="折叠"><svg class="ico ico-min" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 18h16"/></svg></button>
 <button id="max" aria-label="切换大图" title="切换大图"><svg class="ico ico-max" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4ZM4 8h16"/></svg></button>
 <button id="dismiss" aria-label="关闭欢迎窗口" title="关闭"><svg class="ico ico-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="scene">
 <div class="estuary" aria-hidden="true">
+
+  <div class="constellation night-only">
+
+    <i class="sky-star" style="--x:3%;--y:7%;width:9px;--period:3100ms;--phase:-0ms;--mx:4%;--my:6%"></i>
+
+    <i class="sky-star" style="--x:4.5%;--y:26%;width:16px;--period:3773ms;--phase:-1213ms;--mx:5%;--my:37%"></i>
+
+    <i class="sky-star" style="--x:2%;--y:43%;width:6px;--period:4446ms;--phase:-2426ms;--mx:13%;--my:45%"></i>
+
+    <i class="sky-star" style="--x:3%;--y:58%;width:11px;--period:5119ms;--phase:-3639ms;--mx:7%;--my:58%"></i>
+
+    <i class="sky-star wide-star" style="--x:15%;--y:6%;width:5px;--period:5792ms;--phase:-252ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:26%;--y:14%;width:10px;--period:3765ms;--phase:-1465ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:33%;--y:6%;width:7px;--period:4438ms;--phase:-2678ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:48%;--y:14%;width:6px;--period:5111ms;--phase:-3891ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:53%;--y:6%;width:9px;--period:5784ms;--phase:-504ms;"></i>
+
+    <i class="sky-star" style="--x:61%;--y:13%;width:21px;--period:3757ms;--phase:-1717ms;--mx:91%;--my:43%"></i>
+
+    <i class="sky-star" style="--x:64%;--y:30%;width:7px;--period:4430ms;--phase:-2930ms;--mx:83%;--my:36%"></i>
+
+    <i class="sky-star" style="--x:62%;--y:47%;width:11px;--period:5103ms;--phase:-4143ms;--mx:55%;--my:40%"></i>
+
+    <i class="sky-star" style="--x:58%;--y:57%;width:6px;--period:5776ms;--phase:-756ms;--mx:24%;--my:49%"></i>
+
+    <i class="sky-star wide-star" style="--x:68%;--y:6%;width:6px;--period:3749ms;--phase:-1969ms;"></i>
+
+    <i class="sky-star" style="--x:89%;--y:8%;width:8px;--period:4422ms;--phase:-3182ms;--mx:95%;--my:5%"></i>
+
+    <i class="sky-star wide-star" style="--x:94%;--y:16%;width:13px;--period:5095ms;--phase:-4395ms;"></i>
+
+    <i class="sky-star" style="--x:97%;--y:35%;width:7px;--period:5768ms;--phase:-1008ms;--mx:97%;--my:31%"></i>
+
+    <i class="sky-star" style="--x:91%;--y:41%;width:5px;--period:3741ms;--phase:-2221ms;--mx:95%;--my:57%"></i>
+
+    <i class="sky-star wide-star" style="--x:98%;--y:58%;width:8px;--period:4414ms;--phase:-3434ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:66%;--y:56%;width:6px;--period:5087ms;--phase:-47ms;"></i>
+
+    <i class="sky-star wide-star" style="--x:86%;--y:60%;width:8px;--period:5760ms;--phase:-1260ms;"></i>
+
+  </div>
   <div class="river-sky">
-    <div class="orb"></div>
+    <div class="orb">
+      <svg class="moon night-only" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <path fill="#ffd69e" d="M9 1h5v1h-2v1h-2v2H9v3H8v3h1v3h2v2h3v1h4v-1h3v-2h2v3h-1v2h-2v2h-3v1h-2v1H8v-1H6v-1H4v-2H2v-3H1V8h1V6h2V4h2V3h2V2h1z"/>
+        <path fill="#fff6cf" d="M9 1h5v1h-3v1H9v2H8v3H7v4h1v3h2v2h3v1h6v-1h2v-1h1v2h-2v1h-2v1H8v-1H6v-1H4v-2H3v-2H2V8h1V6h1V4h2V3h2V2h1z"/>
+        <path fill="#fff" d="M4 7h2v3H5v3H4zM6 5h2v1H6z"/>
+      </svg>
+    </div>
     <svg class="river-art" viewBox="0 0 1100 144" preserveAspectRatio="none" shape-rendering="crispEdges">
       <defs>
         <linearGradient id="current" x2="0" y2="1">
@@ -47,9 +93,16 @@
         </linearGradient>
         <linearGradient id="pathway">
           <stop stop-color="var(--beam)" stop-opacity="0"/>
-          <stop offset=".5" stop-color="var(--beam)" stop-opacity=".5"/>
+          <stop offset=".25" stop-color="var(--beam)" stop-opacity=".16"/>
+          <stop offset=".5" stop-color="var(--beam)" stop-opacity=".58"/>
+          <stop offset=".75" stop-color="var(--beam)" stop-opacity=".16"/>
           <stop offset="1" stop-color="var(--beam)" stop-opacity="0"/>
         </linearGradient>
+        <radialGradient id="shore-glow">
+          <stop stop-color="var(--sun)" stop-opacity=".8"/>
+          <stop offset=".38" stop-color="var(--halo)" stop-opacity=".43"/>
+          <stop offset="1" stop-color="var(--halo)" stop-opacity="0"/>
+        </radialGradient>
       </defs>
       <g fill="var(--mist)">
         <path class="drift-high" d="M439 36h26v-4h23v-5h34v4h15v2h32v3h-59v3h-71zM519 27h31v2h-31z"/>
@@ -60,34 +113,91 @@
       <path fill="var(--shore)" d="M0 68h31v2h19v2h34v2h238v-2h44v-3h3v-5h4v5h8v2h11v-3h6v3h18v-4h4v4h21v3h28v2h25v2h136v-2h46v-3h14v-3h10v-5h4v5h13v-2h19v-2h22v5h81v-2h132v-3h35v-5h22v-3h120v27H0Z"/>
       <path fill="var(--sun)" d="M28 73h6v2h-6zM46 74h3v2h-3zM380 73h5v2h-5zM399 71h3v2h-3zM406 74h8v2h-8zM432 74h4v2h-4zM680 75h3v2h-3zM696 71h5v2h-5zM706 73h4v2h-4zM1030 67h6v2h-6zM1042 67h3v2h-3z"/>
       <path fill="url(#current)" d="M0 78h1100v66H0z"/>
-      <path fill="url(#pathway)" d="M403 78H757v66H403z"/>
+      <path fill="url(#pathway)" d="M395 78h370v66H395z"/>
+      <ellipse cx="580" cy="80" rx="82" ry="14" fill="url(#shore-glow)"/>
       <path fill="var(--shore)" opacity=".56" d="M0 78h493v2H375v2h68v2H328v3h42v2H80v4H0zM631 78h469v19h-50v-5h-78v-4H685v-2h61v-2h-81v-2h36v-2h-70z"/>
       <g fill="var(--glint)">
         <path opacity=".65" d="M15 100h40v2H15zM53 131h56v2H53zM3 134h19v2H3zM128 124h74v2h-74zM330 112h79v2h-79zM373 119h31v2h-31zM355 130h74v2h-74zM446 96h43v2h-43zM457 99h11v2h-11zM633 91h54v2h-54zM692 124h65v2h-65zM664 102h52v2h-52zM1004 107h44v2h-44zM1045 128h36v2h-36zM982 114h29v2h-29z"/>
         <path class="small-wave" d="M20 108h15v2H20zM45 116h28v2H45zM75 140h64v2H75zM223 134h43v2h-43zM280 139h35v2h-35zM354 101h14v2h-14zM382 94h12v2h-12zM449 107h21v2h-21zM404 127h34v2h-34zM478 132h27v2h-27zM628 119h32v2h-32zM659 121h11v2h-11zM678 96h19v2h-19zM641 137h65v2h-65zM1023 111h35v2h-35zM1072 100h21v2h-21z"/>
       </g>
       <path class="long-wave" fill="var(--deep)" opacity=".6" d="M-45 122h96v3h-96zM32 137h30v3H32zM160 135h45v3h-45zM309 125h52v2h-52zM342 104h41v2h-41zM389 115h46v3h-46zM422 135h60v3h-60zM498 122h35v2h-35zM460 113h54v2h-54zM617 112h33v3h-33zM666 129h58v2h-58zM693 106h60v2h-60zM1002 121h42v3h-42zM1066 116h71v3h-71z"/>
-      <g fill="var(--sun)">
-        <path class="mirror-a" d="M561 79h40v2h-40zM569 83h36v2h-36zM550 87h28v2h-28zM584 87h11v2h-11zM556 93h48v2h-48zM574 99h35v2h-35zM530 102h35v2h-35zM566 110h41v2h-41zM536 116h27v2h-27zM582 123h29v2h-29zM548 132h35v2h-35zM523 141h33v2h-33z"/>
-        <path class="mirror-b" d="M541 84h15v2h-15zM580 90h36v2h-36zM551 97h21v2h-21zM588 104h39v2h-39zM551 106h32v2h-32zM605 113h14v2h-14zM562 119h28v2h-28zM526 126h12v2h-12zM585 135h41v2h-41zM603 142h24v2h-24z"/>
+      <g fill="var(--sun)" class="reflection">
+        <path d="M564 78h32v2h-32zM570 81h21v1h-21zM553 83h18v1h-18zM576 83h26v1h-26z"/>
+
+        <rect x="564" y="85" width="28" height="2" style="--sway:2px;--period:3300ms;--phase:-0ms"/>
+
+        <rect x="554" y="88" width="18" height="1" style="--sway:3px;--period:3759ms;--phase:-733ms"/>
+
+        <rect x="576" y="88" width="27" height="1" style="--sway:3px;--period:4218ms;--phase:-1466ms"/>
+
+        <rect x="569" y="91" width="27" height="2" style="--sway:3px;--period:4677ms;--phase:-2199ms"/>
+
+        <rect x="548" y="94" width="19" height="1" style="--sway:4px;--period:5136ms;--phase:-2932ms"/>
+
+        <rect x="572" y="94" width="18" height="1" style="--sway:4px;--period:5595ms;--phase:-3665ms"/>
+
+        <rect x="595" y="94" width="13" height="1" style="--sway:4px;--period:6054ms;--phase:-98ms"/>
+
+        <rect x="556" y="97" width="33" height="2" style="--sway:4px;--period:3713ms;--phase:-831ms"/>
+
+        <rect x="581" y="100" width="29" height="2" style="--sway:5px;--period:4172ms;--phase:-1564ms"/>
+
+        <rect x="541" y="102" width="14" height="1" style="--sway:5px;--period:4631ms;--phase:-2297ms"/>
+
+        <rect x="560" y="104" width="35" height="1" style="--sway:5px;--period:5090ms;--phase:-3030ms"/>
+
+        <rect x="599" y="106" width="22" height="1" style="--sway:6px;--period:5549ms;--phase:-3763ms"/>
+
+        <rect x="550" y="108" width="30" height="2" style="--sway:6px;--period:6008ms;--phase:-196ms"/>
+
+        <rect x="573" y="111" width="32" height="2" style="--sway:7px;--period:3667ms;--phase:-929ms"/>
+
+        <rect x="530" y="114" width="25" height="2" style="--sway:7px;--period:4126ms;--phase:-1662ms"/>
+
+        <rect x="594" y="114" width="34" height="1" style="--sway:7px;--period:4585ms;--phase:-2395ms"/>
+
+        <rect x="557" y="117" width="39" height="2" style="--sway:8px;--period:5044ms;--phase:-3128ms"/>
+
+        <rect x="607" y="120" width="13" height="1" style="--sway:8px;--period:5503ms;--phase:-3861ms"/>
+
+        <rect x="542" y="122" width="29" height="2" style="--sway:8px;--period:5962ms;--phase:-294ms"/>
+
+        <rect x="576" y="125" width="38" height="2" style="--sway:9px;--period:3621ms;--phase:-1027ms"/>
+
+        <rect x="622" y="128" width="18" height="2" style="--sway:9px;--period:4080ms;--phase:-1760ms"/>
+
+        <rect x="517" y="130" width="16" height="1" style="--sway:10px;--period:4539ms;--phase:-2493ms"/>
+
+        <rect x="550" y="131" width="46" height="2" style="--sway:10px;--period:4998ms;--phase:-3226ms"/>
+
+        <rect x="593" y="134" width="35" height="1" style="--sway:10px;--period:5457ms;--phase:-3959ms"/>
+
+        <rect x="529" y="138" width="36" height="2" style="--sway:11px;--period:5916ms;--phase:-392ms"/>
+
+        <rect x="574" y="140" width="31" height="2" style="--sway:11px;--period:3575ms;--phase:-1125ms"/>
+
+        <rect x="619" y="142" width="29" height="2" style="--sway:12px;--period:4034ms;--phase:-1858ms"/>
+
       </g>
       <path class="water-flare" fill="var(--sun)" d="M470 99h23v2h-23zM503 102h38v2h-38zM546 105h43v2h-43zM595 108h25v2h-25zM627 110h12v2h-12z"/>
-      <g class="river-lights">
-        <path d="M569 91h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/>
-        <path d="M609 119h2v3h4v2h-4v3h-2v-3h-4v-2h4z"/>
-        <path d="M525 130h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+      <g class="river-lights night-only">
+        <path d="M569 89h2v4h2v2h3v2h-3v2h-2v4h-2v-4h-2v-2h-3v-2h3v-2h2z"/>
+        <path d="M609 116h2v4h2v1h3v2h-3v2h-2v3h-2v-3h-2v-2h-3v-2h3v-1h2z"/>
+        <path d="M525 129h2v3h2v1h2v2h-2v1h-2v3h-2v-3h-2v-1h-2v-2h2v-1h2z"/>
       </g>
     </svg>
   </div>
-  <svg class="wind-charm" viewBox="0 0 38 38" shape-rendering="crispEdges">
-    <path class="night-only" fill="#ffe9b9" d="M17 2h4v10h3v4h11v5H24v4h-3v11h-4V25h-3v-4H3v-5h11v-4h3z"/>
-    <path class="day-only" fill="#ff85c8" stroke="#6f5690" stroke-width="2" d="M3 10h4V6h9v4h5V6h9v4h4v12h-5v5h-5v5h-4v4h-4v-4h-4v-5H7v-5H3z"/>
+  <svg class="wind-charm companion" viewBox="0 0 38 38" shape-rendering="crispEdges">
+    <path id="pink-heart" d="M3 10h4V6h9v4h5V6h9v4h4v12h-5v5h-5v5h-4v4h-4v-4h-4v-5H7v-5H3z"/>
+  </svg>
+  <svg class="wind-charm day-only" viewBox="0 0 38 38" shape-rendering="crispEdges">
+    <use href="#pink-heart"/>
   </svg>
   <div class="bank-light"></div>
 </div>
 
 <div class="heroText">
-<div class="signal">HELLO, WORLD! <span aria-hidden="true">♥ ♥ ♥</span></div>
+<div class="signal">HELLO, WORLD! <span aria-hidden="true"><i>♥</i> <i>♥</i> <i>♥</i></span></div>
 <h1><img class="day-only" src="/assets/wordmark.svg" alt="Liberty's Blog"><img class="night-only" src="/assets/wordmark-night.svg" alt="Liberty's Blog"></h1>
 <p>艾萧太盛椒兰少，一跃冲向万里涛。</p>
 <div class="actions">

@@ -178,12 +178,9 @@ function bindPage(){
   if(hero){
     const {signal}=pageEvents
     const scene=hero.querySelector('.scene')
-    const button=hero.querySelector('.motion-switch')
-    const storageKey='liberty-pause-scenery'
-    let paused=false, visible=true, portrait, loading=false
-    try{paused=localStorage.getItem(storageKey)==='1'}catch{}
+    let visible=true, portrait, loading=false
     function syncScene(){
-      const off=paused || reduced.matches || !visible || document.hidden || hero.hidden || hero.classList.contains('compact')
+      const off=reduced.matches || !visible || document.hidden || hero.hidden || hero.classList.contains('compact')
       hero.classList.toggle('flowing',!off)
       if(!off && !loading){
         loading=true
@@ -194,15 +191,6 @@ function bindPage(){
         }).catch(()=>{ /* The original images remain available without canvas. */ })
       }
       portrait?.(!off)
-      button.hidden=reduced.matches
-      button.title=paused?'继续人物和背景动画':'暂停人物和背景动画'
-      button.setAttribute('aria-label',button.title)
-      button.classList.toggle('paused',paused)
-    }
-    button.onclick=()=>{
-      paused=!paused
-      try{localStorage.setItem(storageKey,paused?'1':'0')}catch{}
-      syncScene()
     }
     if('IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>{
