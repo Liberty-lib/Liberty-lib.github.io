@@ -13,12 +13,11 @@
 .river-sky{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent 3%,color-mix(in srgb,var(--halo) 22%,transparent) 54%,transparent 55%)}
 .river-art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orb{position:absolute;left:52.73%;bottom:69%;width:clamp(23px,3.45%,39px);aspect-ratio:1;transform:translateX(-50%)}
-.orb:before,.orb:after{content:"";position:absolute}
+.orb:before,[data-theme=day] .orb:after{content:"";position:absolute}
 .orb:before{inset:-180%;background:radial-gradient(closest-side,var(--halo),transparent);opacity:.82}
 .orb:after{inset:0;background:linear-gradient(var(--sun) 58%,var(--beam));clip-path:polygon(32% 0,68% 0,68% 6%,81% 6%,81% 13%,88% 13%,88% 20%,94% 20%,94% 32%,100% 32%,100% 68%,94% 68%,94% 80%,88% 80%,88% 88%,81% 88%,81% 94%,68% 94%,68% 100%,32% 100%,32% 94%,19% 94%,19% 88%,12% 88%,12% 80%,6% 80%,6% 68%,0 68%,0 32%,6% 32%,6% 20%,12% 20%,12% 13%,19% 13%,19% 6%,32% 6%)}
 .moon{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px #ffdaad70)}
 [data-theme=night] .orb{width:clamp(30px,4%,45px);bottom:70%}
-[data-theme=night] .orb:after{display:none}
 [data-theme=night] .orb:before{inset:-129%;background:radial-gradient(closest-side,#ffdca461,#f895c22e 53%,transparent)}
 .drift-high{opacity:.64}.drift-low{opacity:.82}
 .reflection rect{transform-box:fill-box;transform-origin:center;opacity:.85}
