@@ -6,7 +6,7 @@ const modeKey='liberty-theme'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const atNight=()=>root.dataset.theme==='night'
 const voice=(day,night)=>atNight()?night:day
-try{if(localStorage.getItem(modeKey)==='night')root.dataset.theme='night'}catch{}
+try{if(localStorage.getItem(modeKey)==='day')root.dataset.theme='day'}catch{}
 
 let noticeTimer
 function say(text){
@@ -107,7 +107,7 @@ toggle.onclick=()=>{
 window.addEventListener('storage',e=>{
   if(e.key===modeKey||e.key===null){
     stopTransition()
-    targetNight=e.newValue==='night'
+    targetNight=e.newValue!=='day'
     setMode(targetNight)
   }
 })
